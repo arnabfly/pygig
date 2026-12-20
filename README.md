@@ -1,4 +1,14 @@
-# Pygig
+<p align="center">
+  <img src="https://raw.githubusercontent.com/arnabfly/pygig/main/docs/images/logo.svg" alt="Pygig logo" width="168">
+</p>
+
+<h1 align="center">Pygig</h1>
+
+<p align="center">
+  <a href="https://pygig.dev">Website</a> ·
+  <a href="https://pygig.dev/docs/">Documentation</a> ·
+  <a href="https://pypi.org/project/pygig-harness/">PyPI</a>
+</p>
 
 A small, readable agent harness for the terminal, written in plain Python.
 
