@@ -29,6 +29,22 @@ pip install pygig-harness
 
 Python 3.11 or newer. The command is `pygig`.
 
+From GitHub (needs Git):
+
+```
+pip install git+https://github.com/arnabfly/pygig.git           # newest code
+pip install git+https://github.com/arnabfly/pygig.git@v0.2.0    # a fixed version
+```
+
+To work on the code:
+
+```
+git clone https://github.com/arnabfly/pygig.git
+cd pygig
+pip install -e ".[dev]"
+pytest
+```
+
 ## Use
 
 ```
