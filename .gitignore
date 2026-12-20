@@ -1,0 +1,29 @@
+# Files Git must not upload. All of them are made again automatically.
+
+# Python
+__pycache__/
+*.pyc
+
+# Building and installing (python -m build, pip install)
+build/
+dist/
+*.egg-info/
+
+# Tests
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Private files
+.env
+.pygig/
+chroma_db/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

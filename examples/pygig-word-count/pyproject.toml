@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pygig-word-count"
+version = "0.1.0"
+description = "Example Pygig plugin: a tool that counts the words in a file, and a skill that uses it."
+requires-python = ">=3.11"
+dependencies = ["pygig-harness>=0.2.0"]
+
+# This section makes it a Pygig plugin: "word-count" is the plugin's name,
+# "pygig_word_count" the module Pygig loads.
+[project.entry-points."pygig.plugins"]
+word-count = "pygig_word_count"
+
+[tool.setuptools]
+packages = ["pygig_word_count"]
+
+[tool.setuptools.package-data]
+pygig_word_count = ["skills/*/SKILL.md"]

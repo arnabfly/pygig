@@ -1,0 +1,55 @@
+# Packaging configuration for Pygig (read by pip and build).
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Distribution name on PyPI ("pygig" was already taken). The command and the
+# import package are both "pygig".
+name = "pygig-harness"
+version = "0.2.0"
+description = "Pygig: a small, readable agent harness for the terminal. Works with many model providers."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Arnab Barua" }]
+requires-python = ">=3.11"
+keywords = ["agent", "harness", "llm", "terminal", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+dependencies = [
+    "httpx>=0.27",        # HTTP client for the provider APIs
+    "questionary>=2.1",   # arrow-key selection lists
+    "pypdf>=4",           # PDF text extraction
+    "python-docx>=1.1",   # Word (.docx) text extraction
+    "rich>=13",           # colours, boxes and formatted answers in the terminal
+    "send2trash>=1.8",    # moving files to the Recycle Bin (Trash) instead of deleting them
+]
+
+# Links shown on the PyPI page.
+[project.urls]
+Homepage = "https://pygig.dev"
+Documentation = "https://pygig.dev/docs/"
+
+# Development tools: pip install -e ".[dev]"
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+
+# The "pygig" command.
+[project.scripts]
+pygig = "pygig.cli.main:main"
+
+[tool.setuptools.packages.find]
+# Package only the code in pygig/, not docs/ or tests/.
+include = ["pygig*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
